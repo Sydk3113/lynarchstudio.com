@@ -61,30 +61,6 @@ rail.addEventListener('keydown',event=>{
  event.preventDefault();moveRail(event.key==='ArrowRight'?1:-1);
 });
 addEventListener('resize',updateRail);updateRail();
-const stages=[
- ['media/hobarts-school/8.jpg','Courtyard in the Hobarts School design','Hobarts School · Courtyard study'],
- ['media/prestige-bella/1.jpg','Bedroom design at Prestige Bella Vista','Prestige Bella Vista · Design visualization'],
- ['media/casa-aurum/cover.jpg','Kitchen at Casa Aurum','Casa Aurum · Material and storage detailing'],
- ['media/studio-dvour/16.jpg','A person working in Studio D’vour','Studio D’vour · Completed interior']
-];
-const details=document.querySelectorAll('[data-process]');
-details.forEach(detail=>{
- detail.addEventListener('toggle',()=>{
-  if(!detail.open) return;
-  details.forEach(other=>{if(other!==detail) other.open=false;});
-  const [src,alt,caption]=stages[Number(detail.dataset.process)];
-  const image=document.querySelector('#process-photo');
-  const dimensions = window.projectMedia[src];
-  image.srcset = window.imageSources(src);
-  image.width = dimensions.width;
-  image.height = dimensions.height;
-  image.src = src;
-  image.alt = alt;
-  document.querySelector('#process-caption').textContent=caption;
-  if(!motionQuery.matches) image.animate([{opacity:.25,transform:'scale(1.035)'},{opacity:1,transform:'scale(1)'}],{duration:550,easing:'ease-out'});
- });
-});
-
 const testimonialSlot = document.querySelector('#client-testimonials');
 for (const testimonial of window.clientTestimonials) {
  if (!testimonial.quote || !testimonial.attribution) continue;

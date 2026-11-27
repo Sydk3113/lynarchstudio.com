@@ -8,7 +8,7 @@ siteHeader.innerHTML = `
 <header class="site-header">
  <a class="brand" data-opening-home href="${siteRoot}index.html?opening=1" aria-label="Lynarch Studio home"><img src="${siteRoot}brand.svg" alt="Lynarch Studio" width="1104" height="480"></a>
  <p class="header-location">Architecture & interiors<br>Chennai, India</p>
- <nav class="header-links" aria-label="Primary"><a href="${siteRoot}work.html">Work</a><a href="${homeLink}#studio">Studio</a><a href="${siteRoot}design-guide/">Design Guide</a><a href="${siteRoot}contact.html">Contact</a></nav>
+ <nav class="header-links" aria-label="Primary"><a href="${siteRoot}work.html">Work</a><a href="${siteRoot}studio.html">Studio</a><a href="${siteRoot}design-guide/">Design Guide</a><a href="${siteRoot}contact.html">Contact</a></nav>
  <button type="button" class="header-cta" data-enquiry aria-haspopup="dialog">Start a Project</button>
  <button type="button" class="menu-toggle" aria-label="Open menu" aria-haspopup="dialog"><span>Menu</span><span class="menu-icon" aria-hidden="true"></span></button>
 </header><div class="page-progress" aria-hidden="true"></div>`;
@@ -31,7 +31,7 @@ document.body.insertAdjacentHTML('beforeend', `
  <div class="menu-layout">
   <nav class="menu-nav" aria-label="Explore Lynarch">
    <a href="${siteRoot}work.html" data-menu-photo="${siteRoot}media/hobarts-school/2.jpg"><span>Our work</span><span class="arrow-ne" aria-hidden="true"></span></a>
-   <a href="${homeLink}#studio" data-menu-photo="${siteRoot}media/studio-dvour/13.jpg"><span>The studio</span><span class="arrow-ne" aria-hidden="true"></span></a>
+   <a href="${siteRoot}studio.html" data-menu-photo="${siteRoot}media/studio-dvour/13.jpg"><span>The studio</span><span class="arrow-ne" aria-hidden="true"></span></a>
    <a href="${homeLink}#approach" data-menu-photo="${siteRoot}media/casa-aurum/cover.jpg"><span>Our approach</span><span class="arrow-ne" aria-hidden="true"></span></a>
    <a href="${siteRoot}design-guide/" data-menu-photo="${siteRoot}media/study-center/cover-small.jpg" data-preview-caption="Study Center · Concept rendering"><span>Design Guide</span><span class="arrow-ne" aria-hidden="true"></span></a>
    <a href="${siteRoot}contact.html" data-menu-photo="${siteRoot}media/studio-dvour/3.jpg"><span>Contact</span><span class="arrow-ne" aria-hidden="true"></span></a>
@@ -184,15 +184,13 @@ document.addEventListener('click', event => {
  }
  const destination = new URL(link.href,location.href);
  const samePage = destination.pathname === location.pathname && destination.search === location.search;
- const studioAnchor = samePage && destination.hash === '#studio' && link.closest('.header-links, .menu-nav');
- if (destination.origin !== location.origin || (samePage && !studioAnchor)) return;
+ if (destination.origin !== location.origin || samePage) return;
  event.preventDefault();
  if (navigationTimer) return;
  document.body.classList.add('leaving');
  navigationTimer=setTimeout(()=>{
   navigationTimer=null;
   location.assign(destination.href);
-  if (samePage) document.body.classList.remove('leaving');
  },1000);
 });
 addEventListener('pageshow',()=>{clearTimeout(navigationTimer);navigationTimer=null;document.body.classList.remove('leaving');});
