@@ -167,7 +167,7 @@ if (!project) {
     picture.loading = 'lazy';
     picture.decoding = 'async';
     picture.src = src;
-    picture.alt = project.shortName + ' · ' + project.category.toLowerCase() + ' view ' + (index + 1);
+    picture.alt = window.projectMedia[src].alt || project.shortName + ' · ' + project.category.toLowerCase() + ' view ' + (index + 1);
     const expand = document.createElement('span');
     expand.className = 'expand-image';
     expand.classList.add('arrow-ne');
@@ -228,7 +228,7 @@ if (!project) {
   function showImage(index) {
     imageIndex = (index + viewerImages.length) % viewerImages.length;
     document.querySelector('#lightbox-image').src = viewerImages[imageIndex];
-    document.querySelector('#lightbox-image').alt = project.shortName + ' image ' + (imageIndex + 1);
+    document.querySelector('#lightbox-image').alt = window.projectMedia[viewerImages[imageIndex]].alt || project.shortName + ' image ' + (imageIndex + 1);
     document.querySelector('#lightbox-count').textContent = (imageIndex + 1) + ' / ' + viewerImages.length;
   }
   function openImage(index) {

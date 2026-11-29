@@ -15,8 +15,13 @@ siteHeader.innerHTML = `
 siteFooter.innerHTML = `
 <footer class="site-footer section-pad${contactPage ? ' contact-footer' : ''}" id="contact">
 ${contactPage ? '' : `
+ ${document.body.dataset.page === 'studio' ? `
+ <div class="studio-invitation">
+  <div><p class="eyebrow">Project enquiries</p><h2>What’s on <em>your drawing board?</em></h2></div>
+  <button type="button" data-enquiry aria-haspopup="dialog">Talk to Syed &amp; Amreen <span class="arrow-ne" aria-hidden="true"></span></button>
+ </div>` : `
  <div class="footer-top"><p class="eyebrow">Project enquiries</p><p>A plot, a floor plan, or a room<br>that needs rethinking.</p></div>
- <button class="contact-heading" data-enquiry><span>Tell us what<br><em>you’re building.</em></span><span class="contact-arrow arrow-ne" aria-hidden="true"></span></button>
+ <button class="contact-heading" data-enquiry><span>Tell us what<br><em>you’re building.</em></span><span class="contact-arrow arrow-ne" aria-hidden="true"></span></button>`}
  <div class="footer-grid">
   <a class="footer-brand" href="${siteRoot}index.html"><img src="${siteRoot}brand.svg" alt="Lynarch Studio" width="1104" height="480"></a>
   <div><p class="eyebrow">Find us</p><address>Second Floor, SIET Admin Building<br>54 KB Dasan Road, Teynampet<br>Chennai 600018</address></div>
