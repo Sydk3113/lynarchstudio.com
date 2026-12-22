@@ -1,13 +1,43 @@
-const projectId = new URLSearchParams(location.search).get('id');
+const projectId = document.body.dataset.project || new URLSearchParams(location.search).get('id');
 const project = window.projects.find(item => item.id === projectId);
 const content = document.querySelector('#project-content');
 
 if (!project) {
+  const robots = document.createElement('meta');
+  robots.name = 'robots';
+  robots.content = 'noindex';
+  document.head.append(robots);
   document.body.classList.add('project-missing');
   content.innerHTML = '<section class="missing-project section-pad"><p class="eyebrow">Lynarch Studio</p><h1>Find your<br>next perspective.</h1><p>This project link is unavailable.</p><a class="text-link" href="work.html">Explore all projects <span class="arrow-ne" aria-hidden="true"></span></a></section>';
 } else {
-  document.title = project.shortName + ' — Lynarch Studio';
-  document.querySelector('meta[name="description"]').content = project.intro;
+  // Keep bookmarked query links on their original URL with the same canonical as the static project.
+  if (!document.body.dataset.project) {
+    const root = 'https://lynarchstudio.com/';
+    const canonical = document.createElement('link');
+    canonical.rel = 'canonical';
+    canonical.href = root + project.id + '.html';
+    document.head.append(canonical);
+    document.title = project.shortName + ' | ' + project.category + ' | Lynarch Studio';
+    document.querySelector('meta[name="description"]').content = project.description;
+    for (const [key, value] of Object.entries({
+      'og:site_name': 'Lynarch Studio', 'og:type': 'website', 'og:title': document.title,
+      'og:description': project.description, 'og:url': canonical.href, 'og:image': root + project.cover,
+      'twitter:card': 'summary_large_image'
+    })) {
+      const meta = document.createElement('meta');
+      meta.setAttribute(key.startsWith('og:') ? 'property' : 'name', key);
+      meta.content = value;
+      document.head.append(meta);
+    }
+    const schema = document.createElement('script');
+    schema.type = 'application/ld+json';
+    schema.textContent = JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'CreativeWork', url: canonical.href,
+      name: project.shortName, description: project.description, image: root + project.cover,
+      genre: project.category, publisher: { '@type': 'Organization', '@id': root + '#organization', name: 'Lynarch Studio', url: root }
+    });
+    document.head.append(schema);
+  }
   const coverIndex = project.images.indexOf(project.cover);
   const viewerImages = coverIndex < 0 ? [...project.images, project.cover] : project.images;
   const next = window.projects[(window.projects.indexOf(project) + 1) % window.projects.length];
@@ -38,7 +68,8 @@ if (!project) {
   viewCover.addEventListener('click', () => openImage(coverIndex < 0 ? viewerImages.length - 1 : coverIndex));
   caption.append(label, heading, window.projectMetadata(project, 'project-meta project-hero-meta'), viewCover, link);
   hero.append(heroOverlay, caption);
-  content.append(hero);
+  // Replace any prerendered overview with the interactive version.
+  content.replaceChildren(hero);
 
   const overview = document.createElement('section');
   overview.className = 'project-overview section-pad';
