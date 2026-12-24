@@ -199,7 +199,7 @@ document.addEventListener('click', event => {
  },1000);
 });
 addEventListener('pageshow',()=>{clearTimeout(navigationTimer);navigationTimer=null;document.body.classList.remove('leaving');});
-window.projectHref = project => 'project.html?id='+encodeURIComponent(project.id);
+window.projectHref = project => encodeURIComponent(project.id)+'.html';
 window.imageSources = src => {
  const meta=window.projectMedia[src];
  return src.replace('.jpg','-small.jpg')+' '+meta.smallWidth+'w, '+src+' '+meta.width+'w';
