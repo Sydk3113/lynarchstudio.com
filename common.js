@@ -28,7 +28,7 @@ ${contactPage ? '' : `
   <div><p class="eyebrow">Say hello</p><a href="mailto:info@lynarchstudio.com">info@lynarchstudio.com</a><br><a href="https://wa.me/message/IURUFXEX5SCUP1" target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span class="arrow-ne" aria-hidden="true"></span></a><br><a href="tel:+919941437908">+91 99414 37908</a><br><a href="tel:+919789093726">+91 97890 93726</a></div>
  </div>
 `}
- <div class="footer-base"><span>© ${new Date().getFullYear()} Lynarch Studio</span><a href="https://www.instagram.com/lynarch.studio/" target="_blank" rel="noopener noreferrer">Instagram <span class="arrow-ne" aria-hidden="true"></span></a><a href="https://www.linkedin.com/company/lynarch-studio" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow-ne" aria-hidden="true"></span></a>${contactPage ? '' : `<a href="https://wa.me/message/IURUFXEX5SCUP1" target="_blank" rel="noopener noreferrer">WhatsApp <span class="arrow-ne" aria-hidden="true"></span></a><a href="#top" data-top>Back to top ↑</a>`}</div>
+ <div class="footer-base"><span>© ${new Date().getFullYear()} Lynarch Studio</span><a href="${siteRoot}privacy-policy/">Privacy Policy</a><a href="https://www.instagram.com/lynarch.studio/" target="_blank" rel="noopener noreferrer">Instagram <span class="arrow-ne" aria-hidden="true"></span></a><a href="https://www.linkedin.com/company/lynarch-studio" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow-ne" aria-hidden="true"></span></a>${contactPage ? '' : `<a href="https://wa.me/message/IURUFXEX5SCUP1" target="_blank" rel="noopener noreferrer">WhatsApp <span class="arrow-ne" aria-hidden="true"></span></a><a href="#top" data-top>Back to top ↑</a>`}</div>
 </footer>`;
 document.body.insertAdjacentHTML('beforeend', `
 <dialog class="menu-dialog" aria-label="Site menu">
@@ -57,7 +57,7 @@ document.body.insertAdjacentHTML('beforeend', `
    <div class="form-row"><div><label class="field-label" for="brief-name">Your name</label><input id="brief-name" name="name" autocomplete="name" required></div><div><label class="field-label" for="brief-location">Project location</label><input id="brief-location" name="location" autocomplete="address-level2" required></div></div>
    <div class="form-row"><div><label class="field-label" for="brief-email">Your email</label><input id="brief-email" name="email" type="email" autocomplete="email" required></div><div><label class="field-label" for="brief-phone">Phone (optional)</label><input id="brief-phone" name="phone" type="tel" autocomplete="tel"></div></div>
    <label class="field-label" for="brief-message">What do you have in mind?</label><textarea id="brief-message" name="message" rows="3" required placeholder="The space, your ideas, and any timing you have in mind…"></textarea>
-   <p class="form-note">Your enquiry is sent securely through Formspree to our studio.</p>
+   <p class="form-note">Formspree sends your details to Lynarch Studio so we can review your project and reply. Phone is optional. You can stop follow-up at any time. Read our <a target="_blank" rel="noopener" style="text-decoration:underline" href="${siteRoot}privacy-policy/">Privacy Policy</a>.</p>
    <div class="form-actions"><button id="brief-back" class="text-link" type="button">← Back</button><button class="solid-button" type="submit">Send enquiry <span class="arrow-ne" aria-hidden="true"></span></button></div>
    <p id="brief-status" role="status"></p><a id="brief-mail-link" hidden>Send by email instead <span class="arrow-ne" aria-hidden="true"></span></a>
   </fieldset>
