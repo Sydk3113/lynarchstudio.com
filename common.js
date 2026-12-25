@@ -42,7 +42,7 @@ document.body.insertAdjacentHTML('beforeend', `
    <a href="${siteRoot}contact.html" data-menu-photo="${siteRoot}media/studio-dvour/3.jpg"><span>Contact</span><span class="arrow-ne" aria-hidden="true"></span></a>
   </nav>
   <div class="menu-preview"><img src="${siteRoot}media/hobarts-school/2-small.jpg" alt="" loading="lazy"><p hidden></p></div>
- </div><div class="menu-bottom"><span>Chennai, India</span><a href="mailto:info@lynarchstudio.com">info@lynarchstudio.com</a></div>
+ </div><div class="menu-bottom"><a href="https://wa.me/message/IURUFXEX5SCUP1" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="tel:+919789093726">Call +91 97890 93726</a><a href="mailto:info@lynarchstudio.com">info@lynarchstudio.com</a></div>
 </dialog>
 <dialog class="enquiry-dialog" aria-labelledby="enquiry-heading">
  <button class="enquiry-close round-button" aria-label="Close enquiry">×</button>

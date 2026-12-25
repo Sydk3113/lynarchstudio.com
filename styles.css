@@ -854,3 +854,44 @@ body[data-page="studio"] .site-footer { background: #28241f; }
  .built-feature-heading, .built-feature-media, .casa-feature .built-feature-media { grid-template-columns: minmax(0,1fr); }
  .built-feature-media { gap: 24px; }
 }
+
+/* Readable header over photos, clear primary action, phone text and contact links */
+.hero-shade { background: linear-gradient(0deg,#161812cb,transparent 62%),linear-gradient(90deg,#16181282,transparent 70%),linear-gradient(180deg,#161812d4,#161812b0 84px,transparent 32%); }
+.project-hero-overlay { background: linear-gradient(0deg,#11150ed4,transparent 65%),linear-gradient(180deg,#11150ed0,#11150ea8 84px,transparent 35%); }
+.header-cta { border: 1px solid currentColor; border-radius: 30px; padding-inline: 18px; font-size: 13px; }
+.header-cta:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); text-decoration: none; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
+.hero-enquiry { min-height: 52px; padding: 0 26px; border: 0; background: var(--paper); color: var(--ink); font-size: 15px; }
+.hero-enquiry:hover { background: #fff; color: var(--ink); }
+.hero-whatsapp { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.menu-bottom { flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 4px 34px; font-size: 14px; }
+.menu-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
+.menu-bottom a:hover { color: var(--accent); }
+@media (max-width: 680px) {
+ .header-cta { padding-inline: 13px; font-size: 13px; }
+ .hero-actions { gap: 8px 18px; }
+ .hero-enquiry { padding-inline: 20px; gap: 16px; }
+ .eyebrow, .film-story-caption .eyebrow, .contact-method h2 { font-size: 12px; letter-spacing: .1em; }
+ .scroll-cue { font-size: 13px; }
+ .hero-project small, .portrait-link > span:last-child, .rail-card p, .rail-footer p, .film-story-note { font-size: 12px; }
+ .intro-copy > p:not(:first-child), .film-story-copy, .approach-decisions a > p { font-size: 16px; }
+ .intro-copy .text-link, .film-story-actions .text-link { font-size: 14px; }
+ .approach-feature figcaption, .decision-project, .artifact-grid figcaption { font-size: 13px; }
+ .project-meta { font-size: 14px; }
+ .project-meta dt, .project-facts dt { font-size: 12px; }
+ .project-facts dd { font-size: 15px; }
+ .project-narrative p:not(.project-intro) { font-size: 16px; }
+ .archive-heading > p:last-child { font-size: 15px; }
+ .filters button, .view-controls button, .choice-group span { font-size: 14px; }
+ .field-label, #brief-status, #brief-mail-link { font-size: 14px; }
+ .form-note { font-size: 13px; }
+ .footer-top > p:last-child { font-size: 15px; }
+ .footer-grid { grid-template-columns: 1fr; gap: 26px; }
+ .footer-grid address, .footer-grid a { font-size: 16px; }
+ .footer-grid > div > br { display: none; }
+ .footer-grid > div > a { display: flex; align-items: center; gap: 6px; width: fit-content; min-height: 44px; }
+ .footer-base { font-size: 14px; gap: 0 22px; }
+ .footer-base a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; }
+ .footer-base > span { align-self: center; }
+ .menu-bottom { font-size: 16px; }
+}
