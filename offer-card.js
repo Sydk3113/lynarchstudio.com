@@ -5,7 +5,6 @@
  let timer;
  const hideExpired=()=>{if(Date.now()>=expires){card.hidden=launcher.hidden=true;clearTimeout(timer);return true;}return false;};
  if(hideExpired())return;
- launcher.hidden=false;
  const show=(manual=false)=>{
   if(hideExpired())return;
   if(!manual&&(document.hidden||document.querySelector('dialog[open]')||Array.from(document.querySelectorAll('video')).some(v=>!v.paused&&v.getBoundingClientRect().top<innerHeight&&v.getBoundingClientRect().bottom>0))){timer=setTimeout(show,2500);return;}
@@ -20,6 +19,6 @@
  card.querySelector('[data-offer-close]').addEventListener('click',()=>dismiss(true));
  card.querySelector('[data-enquiry]').addEventListener('click',()=>dismiss(false));
  card.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();dismiss(true);}});
- timer=setTimeout(show,8000);
+ timer=setTimeout(show,1800);
  document.addEventListener('visibilitychange',hideExpired);setInterval(hideExpired,60000);
 })();
