@@ -2,8 +2,8 @@
   const card = document.querySelector('#new-year-offer');
   if (!card) return;
   const expires = Date.parse('2027-02-01T00:00:00+05:30');
-  const key = 'lynarch-new-year-appliances-2027-dismissed';
-  const sessionKey = 'lynarch-new-year-appliances-2027-seen';
+  const key = 'lynarch-new-year-offers-2027-v2-dismissed';
+  const sessionKey = 'lynarch-new-year-offers-2027-v2-seen';
   let dismissed = false;
   let seen = false;
   try { dismissed = localStorage.getItem(key) === '1'; } catch (_) {}
