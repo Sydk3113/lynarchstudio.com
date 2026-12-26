@@ -252,10 +252,14 @@ window.projects = [
     "category": "Interiors",
     "cover": "media/casa-aurum/cover.jpg",
     "position": "50% 50%",
-    "title": "A kitchen, considered.",
-    "intro": "A residential kitchen that brings warm materials and everyday efficiency together.",
-    "story": "Every detail has a purpose",
-    "body": "An L-shaped counter keeps the working area clear. An integrated elevator basket system makes vertical storage accessible, alongside a dedicated pantry and glass-front overhead cabinets.",
+    "title": "Making the corner and upper shelves easier to reach",
+    "intro": "In an L-shaped kitchen, the worktop turns a corner that can be awkward to reach below. At Casa Aurum, two tiers of shelves pull out from the corner cabinet into the aisle. Woven baskets slide out separately beside them.",
+    "story": "Two fittings, two kinds of reach",
+    "body": "The upper cabinets solve a different reach problem. A pull-down fitting brings the shelves towards counter height, while glass-front cabinets let you see what is stored overhead. The kitchen also has a dedicated pantry. When comparing fittings for a similar kitchen, ask the supplier to show which part moves and how much space it needs when fully open.",
+    "readNext": {
+      "href": "design-guide/compare-kitchen-quotations-chennai/",
+      "label": "Compare two kitchen quotations"
+    },
     "sequence": [
       "cover",
       "3",

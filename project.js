@@ -107,6 +107,15 @@ if (!project) {
     body.textContent = project.body;
     narrative.append(story, body);
   }
+  if (project.readNext) {
+    const next = document.createElement('p');
+    const link = document.createElement('a');
+    link.className = 'text-link';
+    link.href = project.readNext.href;
+    link.innerHTML = project.readNext.label + ' <span class="arrow-ne" aria-hidden="true"></span>';
+    next.append(link);
+    narrative.append(next);
+  }
   if (project.credit) {
     const credit = document.createElement('p');
     credit.className = 'project-credit';
