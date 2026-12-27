@@ -980,3 +980,10 @@ ul.guide-list { list-style: disc; }
  .site-trio { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
  .site-trio figure:first-child { grid-column: 1 / -1; }
 }
+
+/* Text tables beside a photo. */
+.story-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+.story-table th, .story-table td { border-top: 1px solid var(--line); padding: 10px 0; text-align: left; }
+.story-table thead th { border-top: 0; padding-top: 0; color: #696b60; font-size: 14px; font-weight: 500; }
+.story-notes .story-table td { width: 50%; padding-right: 16px; vertical-align: top; }
+.story-notes .story-table :is(th, td):last-child { padding-right: 0; text-align: left; }
