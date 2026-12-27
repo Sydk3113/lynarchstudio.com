@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lynarch Leads</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#23241f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Lynarch Leads">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<section id="login" hidden>
+  <img src="icon-192.png" alt="" width="84" height="84">
+  <h1>Lynarch Leads</h1>
+  <form id="loginForm">
+    <label for="code">Your personal code</label>
+    <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" required>
+    <button class="primary">Open my leads</button>
+    <p id="loginMsg" role="alert"></p>
+  </form>
+  <p class="hint" id="installHint"></p>
+</section>
+
+<main id="app" hidden>
+  <header>
+    <div><h1>Leads</h1><p id="sub" aria-live="polite"></p></div>
+    <button id="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button>
+  </header>
+  <nav id="tabs" aria-label="Filter leads"></nav>
+  <div id="list"></div>
+  <button id="logout" class="link">Log out of this phone</button>
+</main>
+
+<dialog id="sheet" aria-labelledby="dName">
+  <form id="edit" method="dialog">
+    <div class="top"><h2 id="dName"></h2><button type="button" id="close" aria-label="Close">&times;</button></div>
+    <dl id="facts"></dl>
+    <div class="acts" id="dActs"></div>
+    <fieldset><legend>Status</legend><div id="statuses" class="chips"></div></fieldset>
+    <label for="follow">Follow up on</label>
+    <div class="row"><input type="date" id="follow"><button type="button" data-days="1">Tomorrow</button><button type="button" data-days="3">3 days</button><button type="button" data-days="7">1 week</button></div>
+    <label for="notes">Notes</label>
+    <textarea id="notes" rows="4" maxlength="2000" placeholder="What did they say?"></textarea>
+    <p id="by"></p>
+    <button class="primary" id="save">Save</button>
+    <p id="saveMsg" role="alert"></p>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
