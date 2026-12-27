@@ -895,3 +895,20 @@ body[data-page="studio"] .site-footer { background: #28241f; }
  .footer-base > span { align-self: center; }
  .menu-bottom { font-size: 16px; }
 }
+
+/* Guide author line, figures, lists and project links. */
+.guide-byline { margin-top: 24px; font-size: 15px; }
+.guide-byline span { display: block; margin-top: 2px; color: #696b60; font-size: 14px; }
+.guide-byline a, .guide-prose p a:not(.text-link) { text-decoration: underline; text-underline-offset: 3px; }
+.guide-figure { margin: 26px 0; }
+.guide-figure img, .guide-figure svg { display: block; width: 100%; height: auto; }
+.guide-figure figcaption { margin-top: 10px; color: #696b60; font-size: 14px; }
+.guide-list { margin: 18px 0; padding-left: 1.4em; }
+.guide-list li + li { margin-top: 10px; }
+ol.guide-list { list-style: decimal; }
+ul.guide-list { list-style: disc; }
+.guide-prose h2[id] { scroll-margin-top: 130px; }
+.guide-prose .guide-list + p, .guide-prose .guide-figure + p { margin-top: 0; }
+@media (min-width: 761px) { .guide-records-three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.guide-related { margin-top: 36px !important; border-top: 1px solid var(--line); padding-top: 16px; }
+.guide-related span { display: block; margin-bottom: 4px; color: var(--clay); font-size: 14px; }
