@@ -47,7 +47,7 @@ document.body.insertAdjacentHTML('beforeend', `
 <dialog class="enquiry-dialog" aria-labelledby="enquiry-heading">
  <button class="enquiry-close round-button" aria-label="Close enquiry">×</button>
  <p class="eyebrow">A new beginning</p><h2 id="enquiry-heading">Tell us about<br><em>your space.</em></h2>
- <form id="enquiry-form" action="https://formspree.io/f/mkoqngyy" method="POST">
+${document.querySelector("#enquiry-form") ? "" : ` <form id="enquiry-form" action="https://formspree.io/f/mkoqngyy" method="POST">
   <fieldset id="brief-step-one"><legend>What are you planning?</legend>
    <div class="choice-group"><label><input type="radio" name="space" value="A home" required><span>A home</span></label><label><input type="radio" name="space" value="A workspace"><span>A workspace</span></label><label><input type="radio" name="space" value="Retail or hospitality"><span>Retail or hospitality</span></label><label><input type="radio" name="space" value="Something else"><span>Something else</span></label></div>
    <label class="field-label" for="brief-service">How can we help?</label><select id="brief-service" name="service" required><option value="">Choose a service</option><option>Architecture</option><option>Interior design</option><option>Design and turnkey execution</option><option>I’d like your advice</option></select>
@@ -61,7 +61,7 @@ document.body.insertAdjacentHTML('beforeend', `
    <div class="form-actions"><button id="brief-back" class="text-link" type="button">← Back</button><button class="solid-button" type="submit">Send enquiry <span class="arrow-ne" aria-hidden="true"></span></button></div>
    <p id="brief-status" role="status"></p><a id="brief-mail-link" hidden>Send by email instead <span class="arrow-ne" aria-hidden="true"></span></a>
   </fieldset>
- </form>
+ </form>`}
 </dialog><div class="transition-screen" aria-hidden="true"><div class="opening-identity"><img class="opening-mark" src="${siteRoot}monogram.webp" alt=""><img class="opening-wordmark" src="${siteRoot}brand.svg" alt=""></div></div>`);
 document.querySelectorAll('.header-links a, .menu-nav a').forEach(link => {
  const destination = new URL(link.href);
@@ -73,11 +73,16 @@ document.querySelectorAll('.header-links a, .menu-nav a').forEach(link => {
 });
 const menu = document.querySelector('.menu-dialog');
 const enquiry = document.querySelector('.enquiry-dialog');
+const inlineEnquiry = document.querySelector('.enquiry-inline');
 document.querySelector('.menu-toggle').addEventListener('click', () => menu.showModal());
 document.querySelector('.menu-close').addEventListener('click', () => menu.close());
 document.querySelector('.enquiry-close').addEventListener('click', () => enquiry.close());
 document.querySelectorAll('[data-enquiry]').forEach(button => {
- button.addEventListener('click', () => { if (menu.open) menu.close(); enquiry.showModal(); });
+ button.addEventListener('click', () => { if (menu.open) menu.close();
+  if (!inlineEnquiry) { enquiry.showModal(); return; }
+  inlineEnquiry.scrollIntoView({behavior:motionQuery.matches?'instant':'smooth', block:'center'});
+  inlineEnquiry.querySelector('input').focus({preventScroll:true});
+ });
 });
 const menuImage = menu.querySelector('.menu-preview img');
 const menuCaption = menu.querySelector('.menu-preview p');
@@ -98,18 +103,18 @@ menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => 
 const stepOne = document.querySelector('#brief-step-one');
 const stepTwo = document.querySelector('#brief-step-two');
 const enquiryForm = document.querySelector('#enquiry-form');
-document.querySelector('#brief-continue').addEventListener('click', () => {
+document.querySelector('#brief-continue')?.addEventListener('click', () => {
  if (!enquiryForm.reportValidity()) return;
  stepOne.hidden = true; stepTwo.disabled = false; stepTwo.hidden = false;
  document.querySelector('#brief-name').focus();
 });
-document.querySelector('#brief-back').addEventListener('click', () => {
+document.querySelector('#brief-back')?.addEventListener('click', () => {
  stepTwo.hidden = true; stepTwo.disabled = true; stepOne.hidden = false;
  document.querySelector('#brief-continue').focus();
 });
 enquiryForm.addEventListener('submit', async event => {
  event.preventDefault();
- if (!stepOne.hidden) { document.querySelector('#brief-continue').click(); return; }
+ if (!inlineEnquiry && !stepOne.hidden) { document.querySelector('#brief-continue').click(); return; }
  if (enquiryForm.dataset.sending === 'true' || !enquiryForm.reportValidity()) return;
  const data = new FormData(enquiryForm);
  data.set('project_type', data.get('space'));
@@ -122,7 +127,8 @@ enquiryForm.addEventListener('submit', async event => {
  fallback.hidden = true;
  enquiryForm.dataset.sending = 'true';
  button.disabled = true; button.textContent = 'Sending…';
- document.querySelector('#brief-back').disabled = true;
+ const back = document.querySelector('#brief-back');
+ if (back) back.disabled = true;
  status.textContent = 'Sending your enquiry…';
  const controller = new AbortController();
  const timeout = setTimeout(() => controller.abort(), 20000);
@@ -130,7 +136,7 @@ enquiryForm.addEventListener('submit', async event => {
   const response = await fetch(enquiryForm.action, {method:'POST', body:data, headers:{Accept:'application/json'}, signal:controller.signal});
   if (!response.ok) throw new Error('Submission failed');
   enquiryForm.reset();
-  stepTwo.hidden = true; stepTwo.disabled = true; stepOne.hidden = false;
+  if (!inlineEnquiry) { stepTwo.hidden = true; stepTwo.disabled = true; stepOne.hidden = false; }
   status.textContent = 'Thank you. Your enquiry has been submitted to Lynarch Studio.';
   enquiryForm.append(status);
   status.tabIndex = -1; status.focus();
@@ -140,7 +146,7 @@ enquiryForm.addEventListener('submit', async event => {
  } finally {
   clearTimeout(timeout); enquiryForm.dataset.sending = 'false';
   button.disabled = false; button.innerHTML = 'Send enquiry <span class="arrow-ne" aria-hidden="true"></span>';
-  document.querySelector('#brief-back').disabled = false;
+  if (back) back.disabled = false;
  }
 });
 const revealObserver = new IntersectionObserver(entries => {
@@ -251,3 +257,5 @@ window.projectMetadata = (project, className = 'project-meta') => {
  }
  return list;
 };
+// Hide dated offers once they end.
+document.querySelectorAll('[data-offer-until]').forEach(offer => { offer.hidden = Date.now() >= Date.parse(offer.dataset.offerUntil); });
