@@ -926,6 +926,7 @@ ul.guide-list { list-style: disc; }
 .project-story .story-lead { margin-top: 20px; font-size: clamp(17px, 1.6vw, 21px); }
 .story-pair, .story-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 4vw, 60px); margin-top: 48px; }
 .story-split { margin-top: 72px; }
+.project-story .story-inset { margin-top: 28px; }
 .story-table { width: 100%; margin-top: 20px; border-collapse: collapse; font-size: 16px; }
 .story-table th, .story-table td { border-top: 1px solid var(--line); padding: 11px 0; text-align: left; font-weight: 400; }
 .story-table th { color: #696b60; font-size: 14px; }
