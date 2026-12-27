@@ -46,6 +46,7 @@ function contact(l) {
 function draw() {
   const todo = leads.filter(FILTERS.call[1]).length;
   $('sub').textContent = todo ? todo + ' to call' : leads.length ? 'Everyone has been called' : 'No leads yet';
+  if (navigator.setAppBadge) navigator.setAppBadge(todo).catch(() => {});
   $('tabs').replaceChildren(...Object.entries(FILTERS).map(([k, f]) => {
     const n = leads.filter(f[1]).length, b = el('button', '', f[0] + (n ? ' (' + n + ')' : ''));
     b.setAttribute('aria-pressed', k === tab); b.onclick = () => { tab = k; draw(); };
@@ -93,7 +94,7 @@ async function load() {
     const r = await api('list');
     if (!r.ok) { if (r.error === 'code') return signOut('That code does not work. Check it and try again.'); throw new Error(r.error); }
     leads = r.leads; localStorage.setItem('code', code);
-    $('login').hidden = true; $('app').hidden = false; draw();
+    $('login').hidden = true; $('app').hidden = false; draw(); bell();
   } catch (e) {
     const msg = 'Could not reach the leads. Check your internet and try again.';
     if ($('app').hidden) $('loginMsg').textContent = msg; else $('sub').textContent = msg;
@@ -101,9 +102,42 @@ async function load() {
   } finally { loading = false; $('refresh').classList.remove('busy'); }
 }
 function signOut(msg) {
-  code = ''; leads = []; localStorage.removeItem('code');
+  code = ''; leads = []; localStorage.removeItem('code'); localStorage.removeItem('push'); bellDone = false; $('bell').hidden = true;
+  if (canPush) navigator.serviceWorker.ready.then(r => r.pushManager.getSubscription()).then(s => s && s.unsubscribe()).catch(() => {});
   $('app').hidden = true; $('login').hidden = false; $('list').replaceChildren(); $('loginMsg').textContent = msg || '';
 }
+
+// Notifications: offered once logged in, on phones that support them.
+const canPush = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && !local;
+let bellDone = false;
+async function bell() {
+  if (bellDone || !canPush) return;
+  bellDone = true;
+  if (Notification.permission === 'default') { $('bell').hidden = false; return; }
+  // Already allowed: make sure this phone is still on the list, without sending a test each time.
+  if (Notification.permission === 'granted' && !localStorage.getItem('push')) $('bell').hidden = false;
+}
+$('bellOn').onclick = async () => {
+  const b = $('bellOn'); b.disabled = true; b.textContent = 'Wait...';
+  try {
+    if (await Notification.requestPermission() !== 'granted') throw new Error('blocked');
+    const k = await api('key');
+    if (!k.ok) throw new Error('server');
+    const reg = await navigator.serviceWorker.ready, old = await reg.pushManager.getSubscription();
+    if (old) await old.unsubscribe();
+    const raw = atob(k.key.replace(/-/g, '+').replace(/_/g, '/'));
+    const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: Uint8Array.from(raw, c => c.charCodeAt(0)) });
+    const r = await api('subscribe', { endpoint: sub.endpoint });
+    if (!r.ok || !r.sent) throw new Error('server');
+    localStorage.setItem('push', '1');
+    $('bellText').textContent = 'Notifications are on. A test one is on its way.'; b.hidden = true;
+    setTimeout(() => { $('bell').hidden = true; }, 8000);
+  } catch (e) {
+    $('bellText').textContent = e.message === 'blocked'
+      ? 'Notifications are blocked. Allow them for Lynarch Leads in your phone settings.' : 'Could not turn them on. Please try again.';
+    b.disabled = false; b.textContent = 'Try again';
+  }
+};
 
 $('loginForm').onsubmit = async e => { e.preventDefault(); $('loginMsg').textContent = ''; code = $('code').value.trim(); const b = e.target.querySelector('button'); b.disabled = true; b.textContent = 'Opening...'; await load(); b.disabled = false; b.textContent = 'Open my leads'; };
 $('edit').onsubmit = async e => {

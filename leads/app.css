@@ -29,6 +29,9 @@ header p{margin:2px 0 0;color:var(--sand);font-size:14px}
 @keyframes spin{to{transform:rotate(1turn)}}
 @media (prefers-reduced-motion:reduce){#refresh.busy svg{animation:none;opacity:.5}}
 
+#bell{display:flex;align-items:center;gap:12px;padding:12px 18px;background:var(--sand)}
+#bell p{margin:0;flex:1;font-weight:500}
+#bellOn{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--ink);color:#fff;font-weight:600}
 #tabs{position:sticky;top:0;z-index:2;display:flex;background:var(--paper);border-bottom:1px solid var(--line);padding:0 10px}
 #tabs button{flex:1;min-height:50px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font-weight:500;white-space:nowrap}
 #tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--clay)}
