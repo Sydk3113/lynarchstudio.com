@@ -1009,11 +1009,19 @@ ul.guide-list { list-style: disc; }
 .story-split > div > .story-table td { width: 50%; padding-right: 16px; vertical-align: top; }
 @media (max-width: 760px) { .story-pair-next { margin-top: 24px; } .project-story .story-second { margin-top: 56px; } }
 
-/* Upright film beside its short answers. */
-.school-explainer { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); margin-top: 48px; align-items: start; }
-.school-explainer video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: #ddd7ca; }
-.school-explainer .story-notes { gap: 30px; }
-.film-transcript { border-block: 1px solid var(--line); }
-.film-transcript summary { cursor: pointer; padding: 14px 0; font-weight: 500; }
+/* Film and its short answers on one sheet. */
+.film-sheet { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 13fr); }
+.film-sheet video { display: block; width: 100%; height: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: var(--ink); }
+.film-answers { display: grid; grid-auto-rows: 1fr; border-left: 1px solid var(--line); }
+.film-answers > div { display: grid; align-content: center; padding: 14px 32px; }
+.film-answers > div + div { border-top: 1px solid var(--line); }
+.project-story .film-answers h3 { margin-bottom: 6px; font-size: 20px; }
+.film-transcript { border-top: 1px solid var(--line); padding-inline: 28px; }
+.film-transcript summary { cursor: pointer; padding: 14px 0; font-size: 15px; }
 .film-transcript p { margin-bottom: 14px; }
-@media (max-width: 760px) { .school-explainer { grid-template-columns: minmax(0, 1fr); margin-top: 32px; } }
+@media (max-width: 900px) {
+ .film-sheet { grid-template-columns: minmax(0, 1fr); }
+ .film-answers { border-top: 1px solid var(--line); border-left: 0; }
+ .film-answers > div { padding: 18px 16px; }
+ .film-transcript { padding-inline: 16px; }
+}
