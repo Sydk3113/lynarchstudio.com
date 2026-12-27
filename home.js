@@ -28,7 +28,7 @@ monogram.addEventListener('click', () => {
   );
  }
 });
-const selected=['voora-villa','casa-aurum','don-bosco-villa','dac-704','studio-dvour','hobarts-school','prestige-bella'];
+const selected=['voora-villa','casa-aurum','don-bosco-villa','dac-prathyangira','studio-dvour','hobarts-school','prestige-bella'];
 const rail=document.querySelector('#work-rail');
 selected.forEach(id=>{
  const project=window.projects.find(item=>item.id===id);
