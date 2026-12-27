@@ -183,18 +183,26 @@ if (!project) {
   gallery.id = 'project-gallery';
   gallery.className = 'story-gallery section-pad';
   gallery.setAttribute('aria-label', project.shortName + ' image gallery');
+  // Group the photos, in order, so every row fills the full width at a comfortable height.
+  const photoRatios = project.images.map(path => window.projectMedia[path].width / window.projectMedia[path].height);
+  const bestRows = [{ cost: 0, start: 0 }];
+  for (let end = 1; end <= photoRatios.length; end += 1) {
+    bestRows[end] = { cost: Infinity };
+    for (let start = Math.max(0, end - 4); start < end; start += 1) {
+      const sum = photoRatios.slice(start, end).reduce((total, ratio) => total + ratio, 0);
+      const height = (1296 - 32 * (end - start - 1)) / sum;
+      const cost = bestRows[start].cost + Math.log(height / 460) ** 2 + Math.max(0, end - start - 2) * (photoRatios.length - end) * .001;
+      if (cost < bestRows[end].cost) bestRows[end] = { cost, start };
+    }
+  }
+  const rowEnds = {};
+  for (let end = photoRatios.length; end > 0; end = bestRows[end].start) rowEnds[bestRows[end].start] = end;
   let row;
   project.images.forEach((src, index) => {
-    if (index % 2 === 0) {
-      const pair = project.images.slice(index, index + 2);
-      const ratios = pair.map(path => {
-        const {width, height} = window.projectMedia[path];
-        return width / height;
-      });
+    if (index in rowEnds) {
       row = document.createElement('div');
       row.className = 'story-row';
-      row.style.setProperty('--photo-columns', ratios.map(ratio => `minmax(0, ${ratio}fr)`).join(' '));
-      row.style.setProperty('--row-ratio', ratios.reduce((sum, ratio) => sum + ratio, 0));
+      row.style.setProperty('--photo-columns', photoRatios.slice(index, rowEnds[index]).map(ratio => `minmax(0, ${ratio}fr)`).join(' '));
       gallery.append(row);
     }
     const figure = document.createElement('figure');

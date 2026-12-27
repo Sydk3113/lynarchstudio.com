@@ -725,8 +725,7 @@ body[data-page="guide"] .enquiry-dialog { margin: 0 0 0 auto; width: min(620px, 
 @media (min-width: 681px) {
  .rail-image img, .index-view .archive-image img { object-fit: contain; object-position: center !important; }
  .rail-card:hover .rail-image img, .index-view .archive-card:hover .archive-image img { transform: none; }
- .story-row { grid-template-columns: var(--photo-columns); width: 100%; max-width: calc(var(--row-ratio) * min(740px, 76svh) + var(--photo-gap)); margin-inline: auto; }
- .story-row:has(.story-image:only-child) { max-width: calc(var(--row-ratio) * min(740px, 76svh)); }
+ .story-row { grid-template-columns: var(--photo-columns); width: 100%; }
  .story-image .expand-image { opacity: 1; transform: none; }
 }
 

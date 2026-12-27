@@ -80,7 +80,6 @@ window.projects = [
     "images": [
       "media/pasha-pinnacle/front-evening.jpg",
       "media/pasha-pinnacle/corner-day.jpg",
-      "media/pasha-pinnacle/front-day.jpg",
       "media/pasha-pinnacle/corner-evening.jpg"
     ],
     "cover": "media/pasha-pinnacle/front-evening.jpg",
