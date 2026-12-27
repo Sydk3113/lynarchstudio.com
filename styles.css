@@ -1002,3 +1002,9 @@ ul.guide-list { list-style: disc; }
  .home-plan .plan-key { gap: 14px 12px; padding: 16px; }
  .story-three { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 40px; }
 }
+
+/* Planned and built, side by side. */
+.story-pair-next { margin-top: 32px; }
+.project-story .story-second { margin-top: 88px; }
+.story-split > div > .story-table td { width: 50%; padding-right: 16px; vertical-align: top; }
+@media (max-width: 760px) { .story-pair-next { margin-top: 24px; } .project-story .story-second { margin-top: 56px; } }
