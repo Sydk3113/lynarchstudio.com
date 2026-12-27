@@ -986,3 +986,19 @@ ul.guide-list { list-style: disc; }
 .story-table thead th { border-top: 0; padding-top: 0; color: #696b60; font-size: 14px; font-weight: 500; }
 .story-notes .story-table td { width: 50%; padding-right: 16px; vertical-align: top; }
 .story-notes .story-table :is(th, td):last-child { padding-right: 0; text-align: left; }
+
+/* Whole-home plan beside its key. */
+.home-plan { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
+.home-plan figure { padding: 24px 20px; }
+.home-plan .plan-key { grid-template-columns: minmax(0, 1fr); align-content: space-evenly; gap: 10px; border-left: 1px solid var(--line); padding: 24px 28px; }
+.story-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 56px; }
+.story-rooms figure { margin-bottom: 22px !important; }
+@media (max-width: 1000px) {
+ .home-plan { grid-template-columns: minmax(0, 1fr); }
+ .home-plan .plan-key { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; border-top: 1px solid var(--line); border-left: 0; }
+}
+@media (max-width: 760px) {
+ .home-plan figure { padding: 14px 6px; }
+ .home-plan .plan-key { gap: 14px 12px; padding: 16px; }
+ .story-three { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 40px; }
+}
