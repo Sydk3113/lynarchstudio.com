@@ -68,6 +68,8 @@ if (!project) {
   viewCover.addEventListener('click', () => openImage(coverIndex < 0 ? viewerImages.length - 1 : coverIndex));
   caption.append(label, heading, window.projectMetadata(project, 'project-meta project-hero-meta'), viewCover, link);
   hero.append(heroOverlay, caption);
+  // The longer project story exists only in the page itself, so keep it.
+  const projectStory = content.querySelector('#project-story');
   // Replace any prerendered overview with the interactive version.
   content.replaceChildren(hero);
 
@@ -124,6 +126,7 @@ if (!project) {
   }
   overview.append(info, narrative);
   content.append(overview);
+  if (projectStory) content.append(projectStory);
 
   if (project.id === 'casa-aurum') {
     const film = document.createElement('section');

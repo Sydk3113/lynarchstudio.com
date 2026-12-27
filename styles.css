@@ -912,3 +912,30 @@ ul.guide-list { list-style: disc; }
 @media (min-width: 761px) { .guide-records-three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .guide-related { margin-top: 36px !important; border-top: 1px solid var(--line); padding-top: 16px; }
 .guide-related span { display: block; margin-bottom: 4px; color: var(--clay); font-size: 14px; }
+
+/* Longer project story. */
+.project-story { padding-block: 0 90px; }
+.project-story h2 { max-width: 16ch; font-size: clamp(38px, 4.6vw, 68px); }
+.project-story h3 { margin: 0 0 12px; font-size: 24px; font-weight: 500; letter-spacing: -.02em; }
+.project-story p { max-width: 58ch; }
+.project-story p + p { margin-top: 1em; }
+.project-story p + h3 { margin-top: 36px; }
+.project-story figure { margin: 0; }
+.project-story img, .project-story svg { display: block; width: 100%; height: auto; }
+.project-story figcaption { margin-top: 10px; color: #696b60; font-size: 14px; }
+.project-story .story-lead { margin-top: 20px; font-size: clamp(17px, 1.6vw, 21px); }
+.story-pair, .story-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 4vw, 60px); margin-top: 48px; }
+.story-split { margin-top: 72px; }
+.story-table { width: 100%; margin-top: 20px; border-collapse: collapse; font-size: 16px; }
+.story-table th, .story-table td { border-top: 1px solid var(--line); padding: 11px 0; text-align: left; font-weight: 400; }
+.story-table th { color: #696b60; font-size: 14px; }
+.story-table :is(th, td):last-child { text-align: right; }
+.story-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 72px 0 0; border-top: 1px solid var(--line); padding-top: 20px; }
+.story-facts dt { color: #696b60; font-size: 13px; }
+.story-facts dd { margin: 4px 0 0; }
+@media (max-width: 760px) {
+ .project-story { padding-bottom: 56px; }
+ .story-pair, .story-split { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
+ .story-split { margin-top: 48px; }
+ .story-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 48px; }
+}
