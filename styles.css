@@ -99,7 +99,7 @@ a:hover > .circle-arrow, button.round-button:hover:not(:disabled) { background: 
 .work-rail { display: flex; align-items: flex-start; gap: 32px; padding: 20px var(--gutter) 24px; max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-left: var(--gutter); }
 .work-rail::-webkit-scrollbar { display: none; }
 .rail-card { display: block; position: relative; flex: 0 0 56vw; max-width: 900px; scroll-snap-align: start; }
-.rail-image { display: block; overflow: hidden; aspect-ratio: 1.45; background: #414038; transform: perspective(1200px) rotateX(var(--rotate-x,0deg)) rotateY(var(--rotate-y,0deg)); transition: transform .45s var(--ease); }
+.rail-image { display: block; overflow: hidden; aspect-ratio: 3 / 2; background: #414038; transform: perspective(1200px) rotateX(var(--rotate-x,0deg)) rotateY(var(--rotate-y,0deg)); transition: transform .45s var(--ease); }
 .rail-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
 .rail-card:hover .rail-image img { transform: scale(1.04); }
 .rail-card h3 { font-size: clamp(28px,3.5vw,52px); line-height: 1.1; letter-spacing: -.045em; margin: 23px 50px 9px 0; }
@@ -723,8 +723,8 @@ body[data-page="guide"] .enquiry-dialog { margin: 0 0 0 auto; width: min(620px, 
 .archive-grid:not(.index-view) .archive-card:hover .archive-image img { transform: none; }
 .project-cover-view { color: inherit; gap: 12px; margin-bottom: 16px; }
 @media (min-width: 681px) {
- .rail-image img, .index-view .archive-image img { object-fit: contain; object-position: center !important; }
- .rail-card:hover .rail-image img, .index-view .archive-card:hover .archive-image img { transform: none; }
+ .index-view .archive-image img { object-fit: contain; object-position: center !important; }
+ .index-view .archive-card:hover .archive-image img { transform: none; }
  .story-row { grid-template-columns: var(--photo-columns); width: 100%; }
  .story-image .expand-image { opacity: 1; transform: none; }
 }
