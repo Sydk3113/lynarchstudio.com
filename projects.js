@@ -408,10 +408,10 @@ window.projects = [
     "shortName": "Palavakkam Residence",
     "category": "Interiors",
     "cover": "media/ecr-pallavaram/cover.jpg",
-    "title": "From render to room.",
-    "intro": "These are the interiors of a home in Palavakkam, Chennai. Work is still going on, so this page shows design renders next to photos from the site.",
+    "title": "From drawing to room.",
+    "intro": "These are the interiors of a home in Palavakkam, Chennai. Work is still going on, so this page shows our drawings and renders next to photos from the site.",
     "story": "A long wall and a TV wall",
-    "body": "The living room is long, with a sofa along one side and windows along the other. We used slim mouldings to break up the sofa wall, and kept the TV wall simple: the screen, and one low unit fixed clear of the floor so it is easy to clean under.",
+    "body": "The living room is long, with a sofa along one side and windows along the other. Slim mouldings break the long wall into parts, and the TV wall repeats them so the two read together. Below the screen, one low unit is fixed clear of the floor, so it is easy to clean under.",
     "credit": "Interiors by Lynarch Studio. Renders and site photos are labelled in the captions. The gallery images are design renders.",
     "status": "Ongoing on site",
     "position": "50% 50%"

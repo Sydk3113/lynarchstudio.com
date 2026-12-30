@@ -1103,6 +1103,10 @@ ul.guide-list { list-style: disc; }
 /* Full-width table and a photo with numbered points inside a sheet. */
 .story-split > .story-wide { grid-column: 1 / -1; }
 .story-wide .story-table :is(th, td) { padding-right: 20px; vertical-align: top; }
+.site-trio-wide figure:first-child img, .site-trio-wide img { aspect-ratio: 3 / 2; object-fit: cover; }
+.wall-drawings { display: grid; grid-template-columns: minmax(0, 1.86fr) minmax(0, 1fr); gap: 28px; border-top: 1px solid var(--line); padding: 24px 28px; }
+.wall-drawings figcaption { margin-top: 12px; }
+@media (max-width: 760px) { .wall-drawings { grid-template-columns: minmax(0, 1fr); padding: 16px 10px; } .site-trio-wide { grid-template-columns: minmax(0, 1fr); } }
 .site-trio-even img { aspect-ratio: 3 / 4; object-fit: cover; }
 .story-pair > .story-beside { align-self: center; }
 .story-beside p { font-size: clamp(16px, 1.4vw, 19px); line-height: 1.6; }
