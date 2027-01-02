@@ -91,7 +91,8 @@ async function load() {
   if (loading || !code) return;
   loading = true; $('refresh').classList.add('busy');
   try {
-    const r = await api('list');
+    const used = code, r = await api('list');
+    if (code !== used) return; // logged out while the leads were on their way: show nothing
     if (!r.ok) { if (r.error === 'code') return signOut('That code does not work. Check it and try again.'); throw new Error(r.error); }
     leads = r.leads; localStorage.setItem('code', code);
     $('login').hidden = true; $('app').hidden = false; draw(); bell();
