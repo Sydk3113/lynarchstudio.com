@@ -1140,3 +1140,9 @@ ul.guide-list { list-style: disc; }
  .guide-next > * { grid-column: 2; }
  .guide-next > h2 { grid-area: 1 / 1 / span 6; font-size: clamp(26px, 2.1vw, 32px); }
 }
+
+/* Four room plans on one sheet. */
+@media (min-width: 761px) {
+ .room-plans figure:nth-child(odd) { border-left: 0; }
+ .room-plans figure:nth-child(n + 3) { border-top: 1px solid var(--line); }
+}
